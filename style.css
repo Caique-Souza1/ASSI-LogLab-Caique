@@ -1,0 +1,305 @@
+/* ---------- Cores ---------- */
+
+:root {
+  color-scheme: dark;
+  --plane: #071630;
+  --surface: #0e2140;
+  --ink: #fff;
+  --ink2: #a9c1df;
+  --grid: #1d3558;
+  --axis: #3a5580;
+  --ring: rgba(169,193,223,.18);
+  --s1: #4a94e8;
+  --s2: #2fa983;
+  --mint: #d3ebe0;
+  --band: rgba(169,193,223,.20);
+}
+
+/* ---------- Base ---------- */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--plane);
+  color: var(--ink);
+  font: 14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+
+main {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+}
+
+h1 {
+  font-size: clamp(28px,4.4vw,42px);
+  line-height: 1.12;
+  margin: 4px 0 10px;
+  max-width: 14em;
+}
+
+h2 {
+  font-size: 20px;
+  margin: 40px 0 12px;
+  color: var(--ink2);
+}
+
+h3 {
+  font-size: 14px;
+  margin: 0 0 2px;
+}
+
+p {
+  margin: 4px 0;
+}
+
+.sub {
+  color: var(--ink2);
+  font-size: 13px;
+}
+
+/* ---------- Cabeçalho e navegação ---------- */
+
+header {
+  padding: 8px 0;
+}
+
+.selo {
+  color: var(--ink2);
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.linha {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+.linha svg {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--mint);
+  color: #071630;
+  padding: 7px;
+}
+
+nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+nav a {
+  border: 1px solid var(--ring);
+  background: var(--surface);
+  border-radius: 999px;
+  padding: 5px 14px;
+  text-decoration: none;
+}
+
+nav a:hover {
+  border-color: var(--mint);
+}
+
+a {
+  color: var(--ink2);
+}
+
+/* ---------- Cartões e grades ---------- */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--ring);
+  border-radius: 10px;
+  padding: 14px;
+  min-width: 0;
+}
+
+.grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,460px),1fr));
+}
+
+.kpis {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit,minmax(170px,1fr));
+  margin-top: 20px;
+}
+
+.kpi b {
+  display: block;
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.mult {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,340px),1fr));
+}
+
+.bloco {
+  margin-top: 12px;
+}
+
+/* ---------- Filtros e tabelas ---------- */
+
+.filtros {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--plane);
+  padding: 10px 0;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+select,button {
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--axis);
+  border-radius: 6px;
+  padding: 4px 10px;
+}
+
+button {
+  cursor: pointer;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
+th,td {
+  text-align: left;
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--grid);
+  vertical-align: top;
+}
+
+th {
+  color: var(--ink2);
+  font-weight: 500;
+  font-size: 12px;
+}
+
+td.n,th.n {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.rola {
+  overflow: auto;
+  max-height: 420px;
+}
+
+.rola th {
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+}
+
+/* ---------- Gráficos ---------- */
+
+.legenda {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--ink2);
+  margin: 4px 0;
+}
+
+.legenda i {
+  display: inline-block;
+  width: 14px;
+  height: 3px;
+  vertical-align: middle;
+  margin-right: 5px;
+}
+
+.legenda i.faixa {
+  height: 10px;
+  background: var(--band);
+}
+
+svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+svg text {
+  fill: var(--ink2);
+  font-size: 11px;
+}
+
+#dica {
+  position: fixed;
+  pointer-events: none;
+  background: var(--surface);
+  border: 1px solid var(--axis);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 12px;
+  display: none;
+  z-index: 10;
+  box-shadow: 0 2px 10px rgba(0,0,0,.18);
+}
+
+.barra {
+  display: grid;
+  grid-template-columns: 150px 1fr 90px;
+  gap: 8px;
+  align-items: center;
+  margin: 4px 0;
+  font-size: 13px;
+}
+
+.barra div div {
+  height: 12px;
+  background: var(--s1);
+  border-radius: 0 4px 4px 0;
+  min-width: 2px;
+}
+
+.barra span:last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Detalhes ---------- */
+
+code {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.tag {
+  white-space: nowrap;
+}
+
+tr.clic {
+  cursor: pointer;
+}
+
+tr.clic:hover {
+  background: var(--band);
+}

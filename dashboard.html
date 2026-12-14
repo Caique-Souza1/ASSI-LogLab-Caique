@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Análise de incidentes — LogLab</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header>
+  <div class="texto">
+    <p class="selo">LogLab</p>
+    <h1>Análise de incidentes do <span class="tag">e-commerce</span></h1>
+    <p class="sub">Tráfego, desempenho, segurança e receita</p>
+    <div class="linha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><span id="base"></span></div>
+    <div class="linha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="meta"></span></div>
+  </div>
+</header>
+<nav><a href="#resumo">Resultados</a><a href="#trafego">Tráfego e erros</a><a href="#latencia">Latência</a><a href="#seguranca">Transações e segurança</a><a href="#receita">Receita</a></nav>
+
+<div class="kpis" id="kpis"></div>
+
+<h2 id="resumo">Resultados da análise</h2>
+<div class="card" id="conclusoes"></div>
+<div class="card bloco">
+  <h3>Registro de incidentes (UTC)</h3>
+  <p class="sub">Clique em uma linha para aproximar os gráficos naquela janela.</p>
+  <p><label>Tipo <select id="ftipo"></select></label> <span class="sub" id="nInc"></span></p>
+  <div class="rola" id="tabInc"></div>
+</div>
+
+<h2 id="trafego">Tráfego e erros</h2>
+<div class="filtros">
+  <label>Período dos gráficos <select id="fper"></select></label>
+  <span class="sub" id="gran"></span>
+</div>
+<div class="grid">
+  <div class="card"><h3>Eventos por intervalo</h3><div id="gTrafego"></div></div>
+  <div class="card"><h3>Taxa de erro 5xx (%)</h3><div id="gErro"></div></div>
+</div>
+<div class="grid bloco">
+  <div class="card"><h3>Erros 5xx por serviço</h3><p class="sub">Período completo · % sobre os eventos do serviço</p><div id="bServ"></div></div>
+  <div class="card"><h3>Respostas por status HTTP</h3><p class="sub">Período completo</p><div id="bStatus"></div></div>
+</div>
+<div class="card bloco"><h3>Eventos por serviço e status</h3><p class="sub">Período completo</p><div class="rola" id="tabMatriz"></div></div>
+<div class="card bloco"><h3>Eventos por hora e serviço</h3><p class="sub" id="picos"></p><div class="rola" id="tabPeriodo"></div></div>
+
+<h2 id="latencia">Latência por serviço</h2>
+<p class="sub">p95 em ms (pior minuto de cada intervalo), seguindo o período escolhido acima. Cada gráfico tem sua própria escala. Sem <code>checkout_received</code> e <code>checkout_started</code>.</p>
+<div class="mult" id="gLat"></div>
+<div class="card bloco">
+  <h3>p50 / p95 / p99 (ms), período completo</h3>
+  <p class="sub">“Incidente” = minutos das janelas de degradação do serviço; “Normal” = o restante.</p>
+  <div class="rola" id="tabLat"></div>
+</div>
+<div class="grid bloco">
+  <div class="card"><h3>Pagamento por instância</h3><div class="rola" id="tabHost"></div></div>
+  <div class="card"><h3>Pagamento por rota</h3><div class="rola" id="tabRota"></div></div>
+</div>
+
+<h2 id="seguranca">Transações e segurança</h2>
+<div class="card"><h3>Requisições maliciosas no WAF</h3><p class="sub">Segue o período escolhido acima</p><div id="gSeg"></div></div>
+<div class="card bloco"><h3>IPs atacantes</h3><p class="sub">País e origem são simulados nos logs.</p><div class="rola" id="tabIp"></div></div>
+<div class="grid bloco">
+  <div class="card"><h3>Padrão de falhas de autenticação</h3><p class="sub">Rota <code>/auth/login</code>, período completo</p><div class="rola" id="tabAuth"></div></div>
+  <div class="card"><h3>Rotas acessadas</h3><p class="sub">Período completo</p><div class="rola" id="tabRotas"></div></div>
+</div>
+<div class="grid bloco">
+  <div class="card"><h3>Funil do checkout (por <code>trace_id</code>)</h3><p class="sub">Dentro e fora das janelas de degradação do pagamento</p><div class="rola" id="tabFunil"></div></div>
+  <div class="card"><h3>Exemplo de transação com falha</h3><p class="sub" id="exTrace"></p><div class="rola" id="tabEx"></div></div>
+</div>
+
+<h2 id="receita">Receita</h2>
+<p class="sub">Eventos <code>purchase_completed</code>, um registro por <code>order_id</code>, somando <code>order_value</code>. Segue o período escolhido acima.</p>
+<div class="grid">
+  <div class="card"><h3>Receita por intervalo (R$)</h3><div id="gReceita"></div></div>
+  <div class="card"><h3>Checkouts perdidos por falha no pagamento</h3><div id="gPerdidos"></div></div>
+</div>
+</main>
+<div id="dica"></div>
+
+<script src="dados.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>
